@@ -1,0 +1,39 @@
+DMX TOOLS – VERSION CON CONSUMO COMPARTIDO POR MODELO
+
+CONTENIDO
+- index.html: aplicación completa con catálogo GDTF integrado e importador GDTF en Mi Biblioteca.
+- manifest.webmanifest y service-worker.js: instalación PWA y actualización de caché.
+- assets/icons/icon.svg: icono de la aplicación.
+
+NOVEDAD: CONSUMO ELÉCTRICO COMPARTIDO
+- En el resumen del patch, cada aparato tiene el botón EDITAR W.
+- Introduce el consumo en vatios una sola vez.
+- Se actualizan todos los aparatos ya parcheados del mismo fabricante y modelo, aunque tengan otro modo DMX, universo o dirección.
+- Para los aparatos del catálogo GDTF también se utiliza el archivo GDTF de origen como identificador adicional, evitando que diferencias de nombre impidan actualizar unidades del mismo archivo.
+- El consumo queda guardado por modelo y, cuando existe, también por archivo GDTF; los aparatos que añadas después heredarán el valor.
+- El valor queda guardado para futuros patches del mismo modelo en este navegador.
+- También puedes editar el consumo desde Mi Biblioteca.
+- Dejar el campo vacío elimina el consumo compartido.
+- Los perfiles se guardan por separado de la configuración de líneas LX y se incluyen al exportar/importar un patch.
+
+PUBLICACIÓN EN CLOUDFLARE PAGES
+1. Descomprime este ZIP.
+2. Sube el contenido completo manteniendo la estructura de carpetas.
+3. Publica el despliegue.
+4. Abre la app y fuerza la recarga con Ctrl+F5. La versión de caché PWA se ha incrementado para evitar conservar la anterior.
+
+NOTA
+Los perfiles de consumo se guardan en el almacenamiento local del navegador. Si cambias de navegador u ordenador, exporta el patch para conservarlos y recuperarlos.
+
+
+REPARTO EQUILIBRADO POR MODELO (v7)
+- El reparto automático intenta que cada Schuko tenga el mismo número de unidades de cada fabricante/modelo.
+- La potencia de cada línea se utiliza como segundo criterio para mantener las cargas equilibradas y respetar la capacidad útil configurada.
+- El reparto incremental conserva las asignaciones existentes y distribuye las nuevas unidades buscando primero igualar el número de aparatos de ese modelo en cada Schuko.
+- El botón REPARTIR AUTOMÁTICAMENTE redistribuye desde cero todos los aparatos de esa LX.
+
+
+BUSCADOR GDTF FLEXIBLE (v8)
+- La búsqueda separa los términos y exige que todos aparezcan en el fabricante o en el modelo, sin importar el orden.
+- Ejemplos: "Clay Paky K10", "K10 Clay Paky" y "Aleda K10" encuentran el Aleda B-EYE K10.
+- Ignora mayúsculas, tildes y signos de puntuación/guiones.
